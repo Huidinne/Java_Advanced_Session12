@@ -1,0 +1,18 @@
+Phần 1 - Phân tích
+
+JDBC bắt buộc gọi registerOutParameter() trước khi execute() vì driver cần biết trước tham số nào là đầu ra và kiểu dữ liệu của nó để cấp phát và ánh xạ kết quả đúng cách.
+
+Nếu không đăng ký OUT parameter mà lại gọi get...() để lấy dữ liệu, chương trình thường báo lỗi kiểu "column index out of range" hoặc không đọc được giá trị.
+
+Trong bài này thủ tục có đầu ra là DECIMAL trong SQL. Ở Java/JDBC phải đăng ký:
+registerOutParameter(vị_trí_tham_số, Types.DECIMAL)
+
+Sau khi execute(), có thể lấy ra bằng getBigDecimal(vị_trí_tham_số).
+
+Vì vậy thứ tự chuẩn là:
+1. set tham số IN
+2. registerOutParameter cho tham số OUT
+3. execute
+4. get giá trị OUT
+
+Kết luận: registerOutParameter là bước bắt buộc để JDBC biết cách nhận dữ liệu trả ra từ Stored Procedure.

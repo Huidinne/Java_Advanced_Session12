@@ -1,0 +1,16 @@
+Phần 1 - Phân tích
+
+Theo em, PreparedStatement được gọi là “tấm khiên” chống SQL Injection vì câu lệnh SQL và dữ liệu đầu vào được tách riêng.
+
+Khi dùng cách nối chuỗi, dữ liệu người dùng nhập có thể bị hiểu như một phần cú pháp SQL. Ví dụ nhập mật khẩu kiểu ' OR '1'='1 thì câu lệnh bị biến dạng và đăng nhập sai vẫn thành công.
+
+Còn khi dùng PreparedStatement, SQL có sẵn dạng:
+SELECT * FROM Doctors WHERE code = ? AND pass = ?
+Sau đó mới gán giá trị bằng setString(). Lúc này dữ liệu chỉ được coi là dữ liệu thuần, không thể chèn thêm mệnh đề SQL để phá câu lệnh.
+
+Cơ chế pre-compiled (biên dịch trước) có ích ở chỗ Database phân tích và lập kế hoạch thực thi cho câu SQL mẫu trước, rồi tái sử dụng với các giá trị khác nhau. Nhờ vậy:
+1. An toàn hơn vì tham số được ràng buộc theo kiểu dữ liệu.
+2. Ổn định hơn vì không bị lỗi do ghép chuỗi sai dấu nháy.
+3. Có thể tốt hơn về hiệu năng khi câu lệnh chạy nhiều lần.
+
+Kết luận: PreparedStatement vừa chống SQL Injection hiệu quả, vừa giúp code rõ ràng và đáng tin cậy hơn.

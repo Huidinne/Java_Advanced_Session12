@@ -1,0 +1,14 @@
+Phần 1 - Phân tích
+
+Theo em, setDouble() và setInt() của PreparedStatement giúp lập trình viên không cần lo chuyện định dạng dấu chấm hay dấu phẩy theo vùng miền.
+
+Nếu nối chuỗi SQL thủ công, giá trị số có thể bị lệ thuộc locale của máy. Ví dụ nhiệt độ 37.5 có thể bị hiển thị thành 37,5 ở một số thiết lập, mà SQL lại cần định dạng số chuẩn nên dễ lỗi cú pháp.
+
+Khi dùng PreparedStatement:
+1. Mình truyền dữ liệu theo đúng kiểu Java (double, int).
+2. JDBC driver tự chuyển sang định dạng mà Database hiểu.
+3. Không phải tự ghép chuỗi số nên tránh sai định dạng.
+
+Ngoài ra, cách này cũng tránh được SQL Injection và làm câu lệnh rõ ràng hơn.
+
+Kết luận: setDouble(), setInt() xử lý đúng kiểu dữ liệu ở tầng driver nên an toàn và ổn định hơn cách nối chuỗi.

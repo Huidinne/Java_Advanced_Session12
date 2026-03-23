@@ -1,0 +1,14 @@
+Phần 1 - Phân tích
+
+Khi dùng Statement và nối chuỗi trong vòng lặp 1000 lần, Database Server phải lặp lại việc parse câu lệnh và tạo execution plan gần như cho từng lần chạy. Đây là phần tốn CPU và thời gian không cần thiết.
+
+Ngoài ra còn có chi phí tạo Statement liên tục, tăng áp lực tài nguyên và làm tốc độ nạp dữ liệu chậm đi rõ rệt.
+
+Khi chuyển sang PreparedStatement và khởi tạo bên ngoài vòng lặp:
+1. Câu SQL mẫu được chuẩn bị một lần.
+2. Trong vòng lặp chỉ thay tham số rồi execute/batch.
+3. Giảm mạnh chi phí parse và lập plan lặp lại.
+
+Nếu kết hợp addBatch() và executeBatch() thì còn giảm số lần round-trip giữa ứng dụng và Database, nên hiệu năng thường tăng rõ khi dữ liệu lớn.
+
+Kết luận: lãng phí lớn nhất của cách cũ là parse + plan lặp lại nhiều lần; cách PreparedStatement đặt ngoài vòng lặp giúp tiết kiệm tài nguyên và tăng tốc độ nạp dữ liệu.
